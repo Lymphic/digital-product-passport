@@ -1,0 +1,315 @@
+{
+  "schemaVersion": "1.0",
+  "id": "orion-analytics-3-4-0",
+  "product": {
+    "name": "Орион.Аналитика",
+    "tagline": "Платформа для сбора, очистки и визуализации данных из корпоративных источников",
+    "version": "3.4.0",
+    "build": "2026.12.14",
+    "status": "ready",
+    "owner": "ООО «Северная Софт»",
+    "license": "Проприетарная",
+    "repositoryUrl": "https://github.com/orion-soft/orion-analytics",
+    "branch": "main",
+    "commit": "8c1f4d2",
+    "environment": "On-premise",
+    "updatedAt": "2026-12-19T11:20:00.000Z"
+  },
+  "overview": {
+    "completeness": 86
+  },
+  "ai": {
+    "preview": "Продукт готов к передаче заказчику на 86%. Состав, архитектура и эксплуатационные свойства подтверждены репозиторием, документацией и SBOM. Перед выпуском остаётся закрыть два вопроса: проверить лицензионные исключения GPL-3.0 и добавить руководство по восстановлению после сбоя.",
+    "highlights": [
+      "Ключевые технические сведения подтверждены тремя независимыми источниками.",
+      "Два компонента под GPL-3.0 требуют подтверждения изоляции.",
+      "Заявка в реестр российского ПО готова на 80%."
+    ],
+    "generatedAt": "2026-12-19T11:24:00.000Z"
+  },
+  "sections": [
+    {
+      "id": "identification",
+      "summary": "Паспорт открыт для продукта «Орион.Аналитика» версии 3.4.0. Правообладатель и назначение подтверждены документацией.",
+      "completeness": 94,
+      "fields": [
+        {
+          "id": "product-name",
+          "label": "Наименование продукта",
+          "value": "Орион.Аналитика",
+          "source": { "label": "README.md", "type": "docs", "path": "README.md" },
+          "aiGenerated": false,
+          "verified": true
+        },
+        {
+          "id": "version",
+          "label": "Версия и сборка",
+          "value": "3.4.0, сборка 2026.12.14",
+          "source": { "label": "git tag v3.4.0", "type": "repo", "commit": "8c1f4d2" },
+          "aiGenerated": false,
+          "verified": true
+        },
+        {
+          "id": "owner",
+          "label": "Правообладатель",
+          "value": "ООО «Северная Софт»",
+          "source": { "label": "docs/legal/owner.md", "type": "docs" },
+          "aiGenerated": false,
+          "verified": true
+        },
+        {
+          "id": "purpose",
+          "label": "Назначение",
+          "value": "Сбор, очистка и визуализация данных из корпоративных источников",
+          "source": { "label": "README.md", "type": "docs", "path": "README.md" },
+          "aiGenerated": true,
+          "verified": true
+        },
+        {
+          "id": "registry",
+          "label": "Реестр российского ПО",
+          "value": "Заявка на включение готовится, документы собраны на 80%",
+          "source": { "label": "docs/registry/application.md", "type": "registry" },
+          "aiGenerated": true,
+          "verified": false
+        }
+      ]
+    },
+    {
+      "id": "technical",
+      "summary": "Модульный монолит с очередью заданий. Поставка в контуре заказчика, без обязательных внешних сервисов.",
+      "completeness": 88,
+      "fields": [
+        {
+          "id": "stack",
+          "label": "Стек",
+          "value": "TypeScript 5, Python 3.12, PostgreSQL 16, Redis 7",
+          "source": { "label": "package.json", "type": "file" },
+          "aiGenerated": false,
+          "verified": true
+        },
+        {
+          "id": "architecture",
+          "label": "Архитектура",
+          "value": "Модульный монолит, 4 сервиса, очередь заданий",
+          "source": { "label": "docs/architecture.md", "type": "docs" },
+          "aiGenerated": true,
+          "verified": true
+        },
+        {
+          "id": "deployment",
+          "label": "Развёртывание",
+          "value": "Docker Compose, Kubernetes, Helm",
+          "source": { "label": "deploy/helm/values.yaml", "type": "file" },
+          "aiGenerated": false,
+          "verified": true
+        },
+        {
+          "id": "integrations",
+          "label": "Внешние интеграции",
+          "value": "REST API, LDAP, S3-совместимое хранилище",
+          "source": { "label": "docs/integrations.md", "type": "docs" },
+          "aiGenerated": true,
+          "verified": false
+        },
+        {
+          "id": "components",
+          "label": "Состав компонентов",
+          "value": "42 пакета, 7 прямых зависимостей",
+          "source": { "label": "SBOM CycloneDX", "type": "sbom", "path": "sbom/cyclonedx.json" },
+          "aiGenerated": false,
+          "verified": true
+        }
+      ]
+    },
+    {
+      "id": "operations",
+      "summary": "Эксплуатация на Astra Linux, Ред ОС и Ubuntu. Поддержка 8x5 с реакцией за 4 часа.",
+      "completeness": 90,
+      "fields": [
+        {
+          "id": "delivery",
+          "label": "Режим поставки",
+          "value": "On-premise, без обращений во внешние сервисы",
+          "source": { "label": "docs/install.md", "type": "docs" },
+          "aiGenerated": false,
+          "verified": true
+        },
+        {
+          "id": "os",
+          "label": "Поддерживаемые ОС",
+          "value": "Astra Linux 1.7, Ред ОС 7.3, Ubuntu 22.04",
+          "source": { "label": "docs/install.md", "type": "docs" },
+          "aiGenerated": false,
+          "verified": true
+        },
+        {
+          "id": "resources",
+          "label": "Минимальные ресурсы",
+          "value": "8 vCPU, 32 ГБ ОЗУ, 200 ГБ SSD",
+          "source": { "label": "docs/install.md", "type": "docs" },
+          "aiGenerated": false,
+          "verified": true
+        },
+        {
+          "id": "backup",
+          "label": "Резервное копирование",
+          "value": "Ежедневный снимок, RPO 24 часа, RTO 4 часа",
+          "source": { "label": "docs/backup.md", "type": "docs" },
+          "aiGenerated": true,
+          "verified": false
+        },
+        {
+          "id": "support",
+          "label": "Поддержка",
+          "value": "8x5, реакция за 4 часа, обновления раз в квартал",
+          "source": { "label": "support/sla.md", "type": "docs" },
+          "aiGenerated": true,
+          "verified": true
+        }
+      ]
+    },
+    {
+      "id": "legal",
+      "summary": "Продукт распространяется по проприетарной лицензии. Лицензионная чистота подтверждена частично.",
+      "completeness": 78,
+      "fields": [
+        {
+          "id": "license",
+          "label": "Лицензия продукта",
+          "value": "Проприетарная, EULA для передачи заказчику",
+          "source": { "label": "LICENSE", "type": "file" },
+          "aiGenerated": false,
+          "verified": true
+        },
+        {
+          "id": "component-licenses",
+          "label": "Лицензии компонентов",
+          "value": "38 разрешительных, 4 требуют проверки",
+          "source": { "label": "SBOM CycloneDX", "type": "sbom", "path": "sbom/cyclonedx.json" },
+          "aiGenerated": false,
+          "verified": true
+        },
+        {
+          "id": "restrictions",
+          "label": "Ограничения",
+          "value": "2 компонента под GPL-3.0 в изолированных модулях",
+          "source": { "label": "reports/sca/scan-code.json", "type": "scanner" },
+          "aiGenerated": true,
+          "verified": false
+        },
+        {
+          "id": "license-cleanliness",
+          "label": "Лицензионная чистота",
+          "value": "Замечаний по совместимости нет, нужна проверка двух исключений",
+          "source": { "label": "docs/legal/license-review.md", "type": "docs" },
+          "aiGenerated": true,
+          "verified": false
+        },
+        {
+          "id": "legal-docs",
+          "label": "Правовые документы",
+          "value": "EULA, политика обработки данных, соглашение о передаче",
+          "source": { "label": "docs/legal", "type": "docs" },
+          "aiGenerated": false,
+          "verified": true
+        }
+      ]
+    },
+    {
+      "id": "documentation",
+      "summary": "Базовый комплект документации готов. Не хватает руководства по восстановлению после сбоя.",
+      "completeness": 82,
+      "fields": [
+        {
+          "id": "readme",
+          "label": "README",
+          "value": "Структура, быстрый старт, ссылки на руководства",
+          "source": { "label": "README.md", "type": "docs" },
+          "aiGenerated": false,
+          "verified": true
+        },
+        {
+          "id": "guides",
+          "label": "Руководства",
+          "value": "Пользователь, администратор, установка",
+          "source": { "label": "docs/guides", "type": "docs" },
+          "aiGenerated": false,
+          "verified": true
+        },
+        {
+          "id": "changelog",
+          "label": "CHANGELOG",
+          "value": "18 релизов, последний от 14.12.2026",
+          "source": { "label": "CHANGELOG.md", "type": "docs" },
+          "aiGenerated": false,
+          "verified": true
+        },
+        {
+          "id": "adr",
+          "label": "ADR",
+          "value": "6 записей по архитектуре и хранению данных",
+          "source": { "label": "docs/adr", "type": "docs" },
+          "aiGenerated": false,
+          "verified": true
+        },
+        {
+          "id": "missing-docs",
+          "label": "Недостаёт",
+          "value": "Руководство по восстановлению после сбоя",
+          "source": { "label": "docs/completeness.md", "type": "docs" },
+          "aiGenerated": true,
+          "verified": false
+        }
+      ]
+    },
+    {
+      "id": "development",
+      "summary": "Trunk-based разработка, еженедельные сборки и проверки безопасности на каждом релизе.",
+      "completeness": 84,
+      "fields": [
+        {
+          "id": "repository",
+          "label": "Репозиторий",
+          "value": "Git, trunk-based, 6 активных веток",
+          "source": { "label": "Git, ветка main", "type": "repo", "commit": "8c1f4d2" },
+          "aiGenerated": false,
+          "verified": true
+        },
+        {
+          "id": "ci",
+          "label": "CI/CD",
+          "value": "GitLab CI, 34 пайплайна, сборка образа и тесты",
+          "source": { "label": ".gitlab-ci.yml", "type": "ci" },
+          "aiGenerated": false,
+          "verified": true
+        },
+        {
+          "id": "tests",
+          "label": "Тесты",
+          "value": "81% покрытие, 412 модульных тестов",
+          "source": { "label": "coverage/lcov.info", "type": "file" },
+          "aiGenerated": true,
+          "verified": true
+        },
+        {
+          "id": "scanning",
+          "label": "Сканирование",
+          "value": "SAST, SCA, SBOM в CycloneDX на каждый релиз",
+          "source": { "label": "ci/security.yml", "type": "ci" },
+          "aiGenerated": false,
+          "verified": true
+        },
+        {
+          "id": "release-cycle",
+          "label": "Релизный цикл",
+          "value": "6 недель, окно поддержки 18 месяцев",
+          "source": { "label": "docs/release-policy.md", "type": "docs" },
+          "aiGenerated": true,
+          "verified": false
+        }
+      ]
+    }
+  ],
+  "generatedAt": "2026-12-19T11:24:00.000Z"
+}
