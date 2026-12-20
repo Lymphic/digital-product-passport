@@ -13,18 +13,36 @@ export const SOURCE_TYPE_LABELS: Record<SourceType, string> = {
   other: "Источник",
 };
 
+const DEFAULT_TIME_ZONE = "Europe/Moscow";
+
+function resolveTimeZone(value: string | undefined): string {
+  const timeZone = value?.trim() || DEFAULT_TIME_ZONE;
+
+  try {
+    new Intl.DateTimeFormat("ru-RU", { timeZone });
+
+    return timeZone;
+  } catch {
+    return DEFAULT_TIME_ZONE;
+  }
+}
+
+const displayTimeZone = resolveTimeZone(process.env.NEXT_PUBLIC_DISPLAY_TIMEZONE);
+
 const dateTimeFormatter = new Intl.DateTimeFormat("ru-RU", {
   day: "numeric",
   month: "long",
   year: "numeric",
   hour: "2-digit",
   minute: "2-digit",
+  timeZone: displayTimeZone,
 });
 
 const dateFormatter = new Intl.DateTimeFormat("ru-RU", {
   day: "numeric",
   month: "long",
   year: "numeric",
+  timeZone: displayTimeZone,
 });
 
 function toDate(value: string | undefined): Date | null {
