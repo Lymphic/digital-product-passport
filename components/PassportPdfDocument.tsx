@@ -1,5 +1,6 @@
 import { forwardRef } from "react";
 
+import { BrandMark } from "@/components/BrandMark";
 import { formatDateTime } from "@/lib/format";
 import type { AiBlock, AiConclusion, Passport, PassportField, SourceRef } from "@/lib/types";
 
@@ -59,7 +60,7 @@ export const PassportPdfDocument = forwardRef<HTMLDivElement, PassportPdfDocumen
         <header className="pdf-cover">
           <div className="pdf-cover__top">
             <div className="pdf-cover__brand">
-              <span className="pdf-cover__mark">П</span>
+              <BrandMark size={28} />
               <span>Паспорт</span>
             </div>
             <span className="pdf-cover__kicker">Цифровой паспорт программного продукта</span>
@@ -68,47 +69,48 @@ export const PassportPdfDocument = forwardRef<HTMLDivElement, PassportPdfDocumen
           <h1>{product.name}</h1>
           <p className="pdf-cover__tagline">{product.tagline}</p>
 
-          <div className="pdf-cover__info">
+          <dl className="pdf-cover__info">
             <div>
-              <span>Версия</span>
-              <strong>
+              <dt>Версия</dt>
+              <dd>
                 {product.version}
                 {product.build ? `, сборка ${product.build}` : ""}
-              </strong>
+              </dd>
             </div>
             <div>
-              <span>Правообладатель</span>
-              <strong>{product.owner}</strong>
+              <dt>Правообладатель</dt>
+              <dd>{product.owner}</dd>
             </div>
             <div>
-              <span>Лицензия</span>
-              <strong>{product.license}</strong>
+              <dt>Лицензия</dt>
+              <dd>{product.license}</dd>
             </div>
             <div>
-              <span>Репозиторий</span>
-              <strong>{product.repositoryUrl || "не указан"}</strong>
+              <dt>Репозиторий</dt>
+              <dd>{product.repositoryUrl || "не указан"}</dd>
             </div>
-          </div>
+          </dl>
 
           <div className="pdf-cover__score">
-            <span className="pdf-cover__score-value">
-              {overview.completeness}
-              <small>%</small>
-            </span>
-            <div>
-              <strong>{product.statusLabel}</strong>
-              <span>
-                {overview.sectionsFilled} из {overview.sectionsTotal} разделов заполнено,{" "}
-                {overview.fieldsFilled} из {overview.fieldsTotal} полей
-              </span>
+            <div className="pdf-cover__score-label">
+              <span>Готовность к передаче</span>
+              <strong>
+                {overview.completeness}
+                <small>%</small>
+              </strong>
             </div>
+            <span className="pdf-cover__score-copy">
+              {overview.sectionsFilled} из {overview.sectionsTotal} разделов заполнено,{" "}
+              {overview.fieldsFilled} из {overview.fieldsTotal} полей
+            </span>
+            <span className={`pdf-stamp pdf-stamp--${product.status}`}>{product.statusLabel}</span>
           </div>
         </header>
 
         {ai.preview ? (
-          <section className="pdf-card pdf-summary">
-            <span className="pdf-label">Ключевой вывод</span>
-            <p>{ai.preview}</p>
+          <section className="pdf-summary">
+            <p className="pdf-label">Ключевой вывод</p>
+            <p className="pdf-summary__text">{ai.preview}</p>
             {ai.highlights.length > 0 ? (
               <ul className="pdf-summary__list">
                 {ai.highlights.map((highlight, index) => (
@@ -122,7 +124,7 @@ export const PassportPdfDocument = forwardRef<HTMLDivElement, PassportPdfDocumen
         {conclusion ? (
           <section className="pdf-ai">
             <div className="pdf-ai__head">
-              <span className="pdf-label">Полный текст</span>
+              <p className="pdf-label">Полный текст</p>
               <h2>Аналитическое заключение</h2>
               <p className="pdf-ai__subtitle">{conclusion.title}</p>
               {conclusion.model || conclusion.generatedAt ? (
@@ -147,7 +149,7 @@ export const PassportPdfDocument = forwardRef<HTMLDivElement, PassportPdfDocumen
 
         {sections.map((section, index) => (
           <section
-            className={`pdf-card pdf-section${
+            className={`pdf-section${
               index === 0 || index === 3 ? " pdf-section--new-page" : ""
             }`}
             key={section.id}

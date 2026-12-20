@@ -1,20 +1,12 @@
 "use client";
 
-import {
-  Check,
-  ChevronDown,
-  CircleAlert,
-  ExternalLink,
-  Sparkles,
-} from "lucide-react";
-import { type CSSProperties, useId, useState } from "react";
+import { ChevronDown, ExternalLink } from "lucide-react";
+import { useId, useState } from "react";
 
-import { SourceBadge } from "@/components/SourceBadge";
-import { getSectionIcon } from "@/components/section-icons";
 import { pluralize } from "@/lib/format";
 import type { PassportField, PassportSection } from "@/lib/types";
 
-const COLLAPSED_FIELD_COUNT = 3;
+const COLLAPSED_FIELD_COUNT = 4;
 
 function FieldValue({ field }: { field: PassportField }) {
   if (!field.value) {
@@ -25,7 +17,7 @@ function FieldValue({ field }: { field: PassportField }) {
     return (
       <a className="field__link" href={field.href} rel="noreferrer noopener" target="_blank">
         <span>{field.value}</span>
-        <ExternalLink aria-hidden="true" size={13} />
+        <ExternalLink aria-hidden="true" size={18} strokeWidth={1.5} />
       </a>
     );
   }
@@ -33,37 +25,22 @@ function FieldValue({ field }: { field: PassportField }) {
   return <>{field.value}</>;
 }
 
-function FieldStatus({ field }: { field: PassportField }) {
-  if (!field.aiGenerated) {
-    return null;
+function sourceTitle(field: PassportField): string | undefined {
+  if (!field.source) {
+    return undefined;
   }
 
-  return (
-    <>
-      <span
-        className="status-chip status-chip--ai"
-        title={
-          field.verified
-            ? "Значение заполнено автоматически и проверено человеком"
-            : "Значение заполнено автоматически и требует проверки"
-        }
-      >
-        <Sparkles aria-hidden="true" size={11} />
-        ИИ
-      </span>
-      {field.verified ? (
-        <span className="status-chip status-chip--verified">
-          <Check aria-hidden="true" size={11} />
-          Проверено
-        </span>
-      ) : (
-        <span className="status-chip status-chip--review">
-          <CircleAlert aria-hidden="true" size={11} />
-          Проверить
-        </span>
-      )}
-    </>
-  );
+  const parts = [field.source.label];
+
+  if (field.source.path && field.source.path !== field.source.label) {
+    parts.push(field.source.path);
+  }
+
+  if (field.source.commit) {
+    parts.push(`коммит ${field.source.commit}`);
+  }
+
+  return parts.join(", ");
 }
 
 function FieldRow({ field }: { field: PassportField }) {
@@ -79,8 +56,24 @@ function FieldRow({ field }: { field: PassportField }) {
         {field.hint ? <p className="field__hint">{field.hint}</p> : null}
         {hasMeta ? (
           <div className="field__meta">
-            {field.source ? <SourceBadge source={field.source} compact /> : null}
-            <FieldStatus field={field} />
+            {field.source ? (
+              <span className="field__source" title={sourceTitle(field)}>
+                Источник: {field.source.label}
+              </span>
+            ) : null}
+            {field.aiGenerated ? (
+              <span
+                className={`field__ai ${field.verified ? "is-verified" : "is-review"}`}
+                title={
+                  field.verified
+                    ? "Значение заполнено автоматически и проверено человеком"
+                    : "Значение заполнено автоматически и требует проверки"
+                }
+              >
+                <span aria-hidden="true" className="field__dot" />
+                {field.verified ? "ИИ · проверено" : "ИИ · требует проверки"}
+              </span>
+            ) : null}
           </div>
         ) : null}
       </dd>
@@ -95,83 +88,75 @@ interface SectionCardProps {
 export function SectionCard({ section }: SectionCardProps) {
   const [expanded, setExpanded] = useState(false);
   const listId = useId();
-  const Icon = getSectionIcon(section.id);
+  const headingId = useId();
   const canExpand = section.fields.length > COLLAPSED_FIELD_COUNT;
   const visibleFields = expanded ? section.fields : section.fields.slice(0, COLLAPSED_FIELD_COUNT);
   const hiddenCount = section.fields.length - COLLAPSED_FIELD_COUNT;
-  const style = { "--section-accent": `var(--accent-${section.accent}, var(--accent-slate))` } as CSSProperties;
 
   return (
-    <article
-      className={`section-card section-card--${section.accent}`}
-      id={`section-${section.id}`}
-      style={style}
-    >
-      <header className="section-card__top">
-        <div className="section-card__identity">
-          <span className="section-card__number">{section.number}</span>
-          <span className="section-card__icon">
-            <Icon aria-hidden="true" size={19} strokeWidth={1.8} />
+    <article aria-labelledby={headingId} className="dossier-section" id={`section-${section.id}`}>
+      <header className="dossier-section__head">
+        <div className="dossier-section__heading">
+          <span className="dossier-section__number">{section.number}</span>
+          <h3 id={headingId}>{section.title}</h3>
+        </div>
+        <div className="dossier-section__meta">
+          <span>{section.completeness}%</span>
+          <span>
+            {section.fields.length}{" "}
+            {pluralize(section.fields.length, ["поле", "поля", "полей"])}
           </span>
         </div>
-        <span className="section-card__percent">{section.completeness}%</span>
       </header>
 
-      <div className="section-card__heading">
-        <h3>{section.title}</h3>
-        <p>{section.summary || "Описание раздела не указано."}</p>
-      </div>
+      <p className="dossier-section__summary">
+        {section.summary || "Описание раздела не указано"}
+      </p>
 
       <div
         aria-label={`Заполненность раздела: ${section.completeness}%`}
         aria-valuemax={100}
         aria-valuemin={0}
         aria-valuenow={section.completeness}
-        className="section-card__progress"
+        className="dossier-section__meter"
         role="progressbar"
       >
         <span style={{ width: `${section.completeness}%` }} />
       </div>
 
       {section.fields.length > 0 ? (
-        <dl className="field-list" id={listId}>
-          {visibleFields.map((field) => (
-            <FieldRow field={field} key={field.id} />
-          ))}
-        </dl>
-      ) : (
-        <div className="section-card__empty">
-          <CircleAlert aria-hidden="true" size={17} />
-          <span>В ответе API нет полей для этого раздела.</span>
-        </div>
-      )}
+        <>
+          <dl className="field-grid" id={listId}>
+            {visibleFields.map((field) => (
+              <FieldRow field={field} key={field.id} />
+            ))}
+          </dl>
 
-      <footer className="section-card__footer">
-        <span className="section-card__count">
-          {section.fields.length}{" "}
-          {pluralize(section.fields.length, ["поле", "поля", "полей"])}
-        </span>
-        {canExpand ? (
-          <button
-            aria-controls={listId}
-            aria-expanded={expanded}
-            className="section-card__toggle"
-            onClick={() => setExpanded((current) => !current)}
-            type="button"
-          >
-            <span>
-              {expanded
-                ? "Свернуть"
-                : `Ещё ${hiddenCount} ${pluralize(hiddenCount, ["поле", "поля", "полей"])}`}
-            </span>
-            <ChevronDown
-              aria-hidden="true"
-              className={expanded ? "section-card__chevron is-open" : "section-card__chevron"}
-              size={16}
-            />
-          </button>
-        ) : null}
-      </footer>
+          {canExpand ? (
+            <button
+              aria-controls={listId}
+              aria-expanded={expanded}
+              className="dossier-section__toggle"
+              onClick={() => setExpanded((current) => !current)}
+              type="button"
+            >
+              <span>
+                {expanded
+                  ? "Свернуть"
+                  : `Ещё ${hiddenCount} ${pluralize(hiddenCount, ["поле", "поля", "полей"])}`}
+              </span>
+              <ChevronDown
+                aria-hidden="true"
+                className={expanded ? "is-open" : undefined}
+                size={18}
+                strokeWidth={1.5}
+              />
+            </button>
+          ) : null}
+        </>
+      ) : (
+        <p className="dossier-section__empty">В ответе API нет полей для этого раздела</p>
+      )}
     </article>
   );
 }

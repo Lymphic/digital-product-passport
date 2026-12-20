@@ -1,18 +1,8 @@
 "use client";
 
-import {
-  BookOpenText,
-  CircleAlert,
-  Clock3,
-  Cpu,
-  Info,
-  RefreshCw,
-  Sparkles,
-  X,
-} from "lucide-react";
+import { CircleAlert, Info, RefreshCw, X } from "lucide-react";
 import { useEffect, useRef } from "react";
 
-import { SourceBadge } from "@/components/SourceBadge";
 import { formatDateTime, pluralize } from "@/lib/format";
 import type { AiBlock, AiConclusion } from "@/lib/types";
 
@@ -50,7 +40,7 @@ function renderAiBlock(block: AiBlock, index: number) {
   if (block.type === "callout") {
     return (
       <aside className="ai-callout" key={`callout-${index}`} role="note">
-        <Info aria-hidden="true" size={18} />
+        <Info aria-hidden="true" size={18} strokeWidth={1.5} />
         <p>{block.text}</p>
       </aside>
     );
@@ -111,6 +101,15 @@ export function AiConclusionDialog({
   }, [open, conclusion]);
 
   const sourceCount = conclusion?.sources.length ?? 0;
+  const metaItems = [
+    conclusion?.generatedAt
+      ? `Сформировано ${formatDateTime(conclusion.generatedAt)}`
+      : null,
+    conclusion?.model ?? null,
+    sourceCount > 0
+      ? `${sourceCount} ${pluralize(sourceCount, ["источник", "источника", "источников"])}`
+      : null,
+  ].filter((item): item is string => Boolean(item));
 
   return (
     <dialog
@@ -130,16 +129,13 @@ export function AiConclusionDialog({
       <div className="ai-dialog__panel">
         <header className="ai-dialog__header">
           <div className="ai-dialog__heading">
-            <span className="ai-dialog__eyebrow">
-              <Sparkles aria-hidden="true" size={15} />
-              Полный текст заключения
-            </span>
+            <p className="ai-dialog__label">Полный текст заключения</p>
             <h2 id="ai-dialog-title">
               {status === "success" && conclusion
                 ? conclusion.title
                 : "Аналитическое заключение"}
             </h2>
-            <p>{passportName}</p>
+            <p className="ai-dialog__product">{passportName}</p>
           </div>
           <button
             aria-label="Закрыть окно заключения"
@@ -147,31 +143,12 @@ export function AiConclusionDialog({
             onClick={onClose}
             type="button"
           >
-            <X aria-hidden="true" size={20} />
+            <X aria-hidden="true" size={18} strokeWidth={1.5} />
           </button>
         </header>
 
-        {status === "success" && conclusion ? (
-          <div className="ai-dialog__meta">
-            {conclusion.generatedAt ? (
-              <span>
-                <Clock3 aria-hidden="true" size={14} />
-                Сформировано {formatDateTime(conclusion.generatedAt)}
-              </span>
-            ) : null}
-            {conclusion.model ? (
-              <span>
-                <Cpu aria-hidden="true" size={14} />
-                {conclusion.model}
-              </span>
-            ) : null}
-            {sourceCount > 0 ? (
-              <span>
-                <BookOpenText aria-hidden="true" size={14} />
-                {sourceCount} {pluralize(sourceCount, ["источник", "источника", "источников"])}
-              </span>
-            ) : null}
-          </div>
+        {status === "success" && conclusion && metaItems.length > 0 ? (
+          <p className="ai-dialog__meta">{metaItems.join(" · ")}</p>
         ) : null}
 
         <div
@@ -197,12 +174,12 @@ export function AiConclusionDialog({
           {status === "error" ? (
             <div className="ai-dialog__state" role="alert">
               <span className="ai-dialog__state-icon">
-                <CircleAlert aria-hidden="true" size={24} />
+                <CircleAlert aria-hidden="true" size={18} strokeWidth={1.5} />
               </span>
               <h3>Не удалось загрузить текст</h3>
               <p>{error ?? "Сервис не вернул заключение. Попробуйте ещё раз."}</p>
-              <button className="button button--dark" onClick={onRetry} type="button">
-                <RefreshCw aria-hidden="true" size={16} />
+              <button className="button button--primary" onClick={onRetry} type="button">
+                <RefreshCw aria-hidden="true" size={18} strokeWidth={1.5} />
                 <span>Повторить запрос</span>
               </button>
             </div>
@@ -213,12 +190,12 @@ export function AiConclusionDialog({
               {conclusion.blocks.map(renderAiBlock)}
               {conclusion.sources.length > 0 ? (
                 <footer className="ai-document__sources">
-                  <span className="ai-document__sources-title">Источники заключения</span>
-                  <div className="ai-document__sources-list">
+                  <h3>Источники заключения</h3>
+                  <ul className="source-list">
                     {conclusion.sources.map((source, index) => (
-                      <SourceBadge key={`${index}-${source.label}`} source={source} />
+                      <li key={`${index}-${source.label}`}>{source.label}</li>
                     ))}
-                  </div>
+                  </ul>
                 </footer>
               ) : null}
             </article>
@@ -227,10 +204,10 @@ export function AiConclusionDialog({
 
         <footer className="ai-dialog__footer">
           <p>
-            Автоматически заполненные значения отмечены в карточках и требуют проверки
+            Автоматически заполненные значения отмечены в разделах и требуют проверки
             ответственным за продукт.
           </p>
-          <button className="button button--dark" onClick={onClose} type="button">
+          <button className="button button--primary" onClick={onClose} type="button">
             Закрыть
           </button>
         </footer>

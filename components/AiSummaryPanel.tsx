@@ -1,4 +1,4 @@
-import { ArrowUpRight, Clock3, Sparkles } from "lucide-react";
+import { ArrowUpRight } from "lucide-react";
 
 import { formatDateTime } from "@/lib/format";
 import type { Passport } from "@/lib/types";
@@ -16,52 +16,48 @@ export function AiSummaryPanel({ passport, disabled = false, onOpen }: AiSummary
     "Полный текст заключения формируется по данным паспорта. Откройте его, чтобы прочитать выводы и рекомендации.";
 
   return (
-    <section aria-labelledby="conclusion-title" className="conclusion-panel" id="conclusion">
-      <div aria-hidden="true" className="conclusion-panel__decor" />
+    <section aria-labelledby="conclusion-title" className="conclusion" id="conclusion">
+      <div className="conclusion__head">
+        <div>
+          <p className="section-label">Заключение</p>
+          <h2 id="conclusion-title">Вывод по паспорту</h2>
+        </div>
+        {ai.generatedAt ? (
+          <p className="conclusion__meta">Сформировано {formatDateTime(ai.generatedAt)}</p>
+        ) : (
+          <p className="conclusion__meta">Полный текст формируется отдельно</p>
+        )}
+      </div>
 
-      <div className="conclusion-panel__main">
-        <span className="conclusion-panel__kicker">
-          <Sparkles aria-hidden="true" size={15} />
-          Аналитическое заключение
-        </span>
-        <h2 id="conclusion-title">Вывод по паспорту</h2>
-        <p className="conclusion-panel__lead">{preview}</p>
-
-        <div className="conclusion-panel__actions">
+      <div className="conclusion__body">
+        <div className="conclusion__main">
+          <p className="conclusion__lead">{preview}</p>
           <button
-            className="button button--light"
+            className="button button--outline"
             disabled={disabled}
             onClick={onOpen}
             title={disabled ? "Дождитесь загрузки паспорта" : undefined}
             type="button"
           >
             <span>Открыть полный текст</span>
-            <ArrowUpRight aria-hidden="true" size={18} />
+            <ArrowUpRight aria-hidden="true" size={18} strokeWidth={1.5} />
           </button>
-          {ai.generatedAt ? (
-            <span className="conclusion-panel__meta">
-              <Clock3 aria-hidden="true" size={14} />
-              Сформировано {formatDateTime(ai.generatedAt)}
-            </span>
-          ) : (
-            <span className="conclusion-panel__meta">Полный текст загружается отдельно</span>
-          )}
         </div>
-      </div>
 
-      {ai.highlights.length > 0 ? (
-        <aside aria-label="Ключевые наблюдения" className="conclusion-panel__aside">
-          <span className="conclusion-panel__aside-title">На что обратить внимание</span>
-          <ul>
-            {ai.highlights.map((highlight, index) => (
-              <li key={`${index}-${highlight}`}>
-                <span aria-hidden="true" className="conclusion-panel__bullet" />
-                <span>{highlight}</span>
-              </li>
-            ))}
-          </ul>
-        </aside>
-      ) : null}
+        {ai.highlights.length > 0 ? (
+          <aside aria-label="Ключевые наблюдения" className="conclusion__aside">
+            <h3>На что обратить внимание</h3>
+            <ul>
+              {ai.highlights.map((highlight, index) => (
+                <li key={`${index}-${highlight}`}>
+                  <span aria-hidden="true" className="conclusion__bullet" />
+                  <span>{highlight}</span>
+                </li>
+              ))}
+            </ul>
+          </aside>
+        ) : null}
+      </div>
     </section>
   );
 }

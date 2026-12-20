@@ -11,14 +11,14 @@ export function ConnectionBadge({ mode }: ConnectionBadgeProps) {
   return (
     <span
       aria-label={full}
-      className={`mode-badge mode-badge--${mode}`}
+      className={`mode-note mode-note--${mode}`}
       title={mode === "api" ? "Данные запрашиваются из API" : "Показан локальный пример паспорта"}
     >
-      <span aria-hidden="true" className="mode-badge__dot" />
-      <span aria-hidden="true" className="mode-badge__full">
+      <span aria-hidden="true" className="mode-note__dot" />
+      <span aria-hidden="true" className="mode-note__full">
         {full}
       </span>
-      <span aria-hidden="true" className="mode-badge__short">
+      <span aria-hidden="true" className="mode-note__short">
         {short}
       </span>
     </span>

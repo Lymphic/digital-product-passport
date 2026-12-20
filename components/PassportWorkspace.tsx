@@ -281,7 +281,7 @@ export function PassportWorkspace({ initialPassport, mode }: PassportWorkspacePr
         jsPDF: { unit: "mm", format: "a4", orientation: "portrait" },
         pagebreak: {
           mode: ["css", "legacy"],
-          avoid: [".pdf-card", ".pdf-field", ".pdf-ai__callout"],
+          avoid: [".pdf-summary", ".pdf-section", ".pdf-field", ".pdf-ai__callout"],
           before: [".pdf-section--new-page"],
         },
       };
@@ -322,22 +322,20 @@ export function PassportWorkspace({ initialPassport, mode }: PassportWorkspacePr
           <>
             <PassportHero passport={passport} />
 
-            <div className="repo-form-wrap">
-              <RepoForm
-                disabled={isExporting}
-                initialValue={repositoryInput}
-                isLoading={isLoading}
-                mode={mode}
-                onSubmit={handleRepoSubmit}
-              />
-            </div>
+            <RepoForm
+              disabled={isExporting}
+              initialValue={repositoryInput}
+              isLoading={isLoading}
+              mode={mode}
+              onSubmit={handleRepoSubmit}
+            />
 
             {showErrorBanner ? (
               <div className="notice-stack">
                 {passportError ? (
                   <div className="notice" role="alert">
                     <span className="notice__icon">
-                      <CircleAlert aria-hidden="true" size={19} />
+                      <CircleAlert aria-hidden="true" size={18} strokeWidth={1.5} />
                     </span>
                     <div className="notice__content">
                       <strong>{passportError.title}</strong>
@@ -353,7 +351,7 @@ export function PassportWorkspace({ initialPassport, mode }: PassportWorkspacePr
                           onClick={retryPassport}
                           type="button"
                         >
-                          <RefreshCw aria-hidden="true" size={14} />
+                          <RefreshCw aria-hidden="true" size={18} strokeWidth={1.5} />
                           <span>Повторить</span>
                         </button>
                       ) : null}
@@ -363,7 +361,7 @@ export function PassportWorkspace({ initialPassport, mode }: PassportWorkspacePr
                         onClick={() => setPassportError(null)}
                         type="button"
                       >
-                        <X aria-hidden="true" size={17} />
+                        <X aria-hidden="true" size={18} strokeWidth={1.5} />
                       </button>
                     </div>
                   </div>
@@ -372,7 +370,7 @@ export function PassportWorkspace({ initialPassport, mode }: PassportWorkspacePr
                 {exportError ? (
                   <div className="notice" role="alert">
                     <span className="notice__icon">
-                      <CircleAlert aria-hidden="true" size={19} />
+                      <CircleAlert aria-hidden="true" size={18} strokeWidth={1.5} />
                     </span>
                     <div className="notice__content">
                       <strong>PDF не сформирован</strong>
@@ -385,7 +383,7 @@ export function PassportWorkspace({ initialPassport, mode }: PassportWorkspacePr
                         onClick={() => setExportError(null)}
                         type="button"
                       >
-                        <X aria-hidden="true" size={17} />
+                        <X aria-hidden="true" size={18} strokeWidth={1.5} />
                       </button>
                     </div>
                   </div>
@@ -401,21 +399,18 @@ export function PassportWorkspace({ initialPassport, mode }: PassportWorkspacePr
               />
 
               <section aria-labelledby="sections-title" className="sections" id="sections">
-                <div className="sections__head">
+                <div className="section-head">
                   <div>
-                    <span className="eyebrow">
-                      <span aria-hidden="true" className="eyebrow__line" />
-                      Структура документа
-                    </span>
-                    <h2 id="sections-title">Шесть разделов паспорта</h2>
+                    <p className="section-label">Документ</p>
+                    <h2 id="sections-title">Разделы паспорта</h2>
                   </div>
-                  <p>
+                  <p className="section-head__note">
                     Каждое значение сопровождается источником. Автоматически заполненные поля
                     помечены и требуют проверки.
                   </p>
                 </div>
 
-                <div className="section-grid">
+                <div className="dossier">
                   {passport.sections.map((section) => (
                     <SectionCard key={`${passport.id}-${section.id}`} section={section} />
                   ))}
@@ -427,21 +422,19 @@ export function PassportWorkspace({ initialPassport, mode }: PassportWorkspacePr
           <>
             <EmptyHero />
 
-            <div className="repo-form-wrap">
-              <RepoForm
-                disabled={isExporting}
-                initialValue={repositoryInput}
-                isLoading={isLoading}
-                mode={mode}
-                onSubmit={handleRepoSubmit}
-              />
-            </div>
+            <RepoForm
+              disabled={isExporting}
+              initialValue={repositoryInput}
+              isLoading={isLoading}
+              mode={mode}
+              onSubmit={handleRepoSubmit}
+            />
 
             {passportError ? (
               <div className="notice-stack">
                 <div className="notice" role="alert">
                   <span className="notice__icon">
-                    <CircleAlert aria-hidden="true" size={19} />
+                    <CircleAlert aria-hidden="true" size={18} strokeWidth={1.5} />
                   </span>
                   <div className="notice__content">
                     <strong>{passportError.title}</strong>
@@ -454,7 +447,7 @@ export function PassportWorkspace({ initialPassport, mode }: PassportWorkspacePr
                         onClick={retryPassport}
                         type="button"
                       >
-                        <RefreshCw aria-hidden="true" size={14} />
+                        <RefreshCw aria-hidden="true" size={18} strokeWidth={1.5} />
                         <span>Повторить</span>
                       </button>
                     ) : null}
@@ -464,7 +457,7 @@ export function PassportWorkspace({ initialPassport, mode }: PassportWorkspacePr
                       onClick={() => setPassportError(null)}
                       type="button"
                     >
-                      <X aria-hidden="true" size={17} />
+                      <X aria-hidden="true" size={18} strokeWidth={1.5} />
                     </button>
                   </div>
                 </div>
@@ -472,16 +465,14 @@ export function PassportWorkspace({ initialPassport, mode }: PassportWorkspacePr
             ) : null}
 
             {isLoading ? (
-              <div className="loading-sections-wrap">
-                <LoadingSections />
-              </div>
+              <LoadingSections />
             ) : null}
           </>
         )}
 
         {isLoading && passport ? (
           <div aria-live="polite" className="updating-pill" role="status">
-            <LoaderCircle aria-hidden="true" className="spin" size={16} />
+            <LoaderCircle aria-hidden="true" className="spin" size={18} strokeWidth={1.5} />
             Обновляем паспорт
           </div>
         ) : null}
